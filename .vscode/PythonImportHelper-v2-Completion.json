@@ -1,0 +1,164 @@
+[
+    {
+        "label": "time",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "time",
+        "description": "time",
+        "detail": "time",
+        "documentation": {}
+    },
+    {
+        "label": "re",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "re",
+        "description": "re",
+        "detail": "re",
+        "documentation": {}
+    },
+    {
+        "label": "la_receta_fen_valida",
+        "kind": 2,
+        "importPath": "Problema1.Cadena-c",
+        "description": "Problema1.Cadena-c",
+        "peekOfCode": "def la_receta_fen_valida(receta):\n    partes = receta.split() \n    if len(partes) != 6:\n        return False\n    return (comprobar_piezas(partes[0]) and\n            comprobar_turno(partes[1]) and\n            comprobar_enroque(partes[2]) and\n            comprobar_passant(partes[3]) and\n            comprobar_contador(partes[4]) and\n            comprobar_movimiento(partes[5]))",
+        "detail": "Problema1.Cadena-c",
+        "documentation": {}
+    },
+    {
+        "label": "comprobar_piezas",
+        "kind": 2,
+        "importPath": "Problema1.Cadena-c",
+        "description": "Problema1.Cadena-c",
+        "peekOfCode": "def comprobar_piezas(piezas):\n    filas = piezas.split('/')\n    if len(filas) != 8:\n        return False\n    for fila in filas:\n        cuenta = 0\n        for char in fila:\n            if char in '12345678':\n                cuenta += int(char)\n            elif char in 'pnbrqkPNBRQK':",
+        "detail": "Problema1.Cadena-c",
+        "documentation": {}
+    },
+    {
+        "label": "comprobar_turno",
+        "kind": 2,
+        "importPath": "Problema1.Cadena-c",
+        "description": "Problema1.Cadena-c",
+        "peekOfCode": "def comprobar_turno(turno):\n    return turno == 'w' or turno == 'b'\ndef comprobar_enroque(enroque):\n    if enroque == '-':\n        return True\n    for char in enroque:\n        if char not in 'KQkq':\n            return False\n    return True\ndef comprobar_passant(passant):",
+        "detail": "Problema1.Cadena-c",
+        "documentation": {}
+    },
+    {
+        "label": "comprobar_enroque",
+        "kind": 2,
+        "importPath": "Problema1.Cadena-c",
+        "description": "Problema1.Cadena-c",
+        "peekOfCode": "def comprobar_enroque(enroque):\n    if enroque == '-':\n        return True\n    for char in enroque:\n        if char not in 'KQkq':\n            return False\n    return True\ndef comprobar_passant(passant):\n    if passant == '-':\n        return True",
+        "detail": "Problema1.Cadena-c",
+        "documentation": {}
+    },
+    {
+        "label": "comprobar_passant",
+        "kind": 2,
+        "importPath": "Problema1.Cadena-c",
+        "description": "Problema1.Cadena-c",
+        "peekOfCode": "def comprobar_passant(passant):\n    if passant == '-':\n        return True\n    if len(passant) != 2:\n        return False\n    return passant[0] in 'abcdefgh' and passant[1] in '36'\ndef comprobar_contador(contador):\n    try:\n        return int(contador) >= 0\n    except:",
+        "detail": "Problema1.Cadena-c",
+        "documentation": {}
+    },
+    {
+        "label": "comprobar_contador",
+        "kind": 2,
+        "importPath": "Problema1.Cadena-c",
+        "description": "Problema1.Cadena-c",
+        "peekOfCode": "def comprobar_contador(contador):\n    try:\n        return int(contador) >= 0\n    except:\n        return False\ndef comprobar_movimiento(movimiento):\n    try:\n        return int(movimiento) >= 1\n    except:\n        return False",
+        "detail": "Problema1.Cadena-c",
+        "documentation": {}
+    },
+    {
+        "label": "comprobar_movimiento",
+        "kind": 2,
+        "importPath": "Problema1.Cadena-c",
+        "description": "Problema1.Cadena-c",
+        "peekOfCode": "def comprobar_movimiento(movimiento):\n    try:\n        return int(movimiento) >= 1\n    except:\n        return False\n# Probamos\nfen = \"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\"\nprint(la_receta_fen_valida(fen))  # true\nfen_malo = \"rnbqkbnr/pppppppp/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\"\nprint(la_receta_fen_valida(fen_malo))  # False",
+        "detail": "Problema1.Cadena-c",
+        "documentation": {}
+    },
+    {
+        "label": "fen",
+        "kind": 5,
+        "importPath": "Problema1.Cadena-c",
+        "description": "Problema1.Cadena-c",
+        "peekOfCode": "fen = \"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\"\nprint(la_receta_fen_valida(fen))  # true\nfen_malo = \"rnbqkbnr/pppppppp/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\"\nprint(la_receta_fen_valida(fen_malo))  # False",
+        "detail": "Problema1.Cadena-c",
+        "documentation": {}
+    },
+    {
+        "label": "fen_malo",
+        "kind": 5,
+        "importPath": "Problema1.Cadena-c",
+        "description": "Problema1.Cadena-c",
+        "peekOfCode": "fen_malo = \"rnbqkbnr/pppppppp/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\"\nprint(la_receta_fen_valida(fen_malo))  # False",
+        "detail": "Problema1.Cadena-c",
+        "documentation": {}
+    },
+    {
+        "label": "generar_coeficientes",
+        "kind": 2,
+        "importPath": "Problema2.Numero-entero",
+        "description": "Problema2.Numero-entero",
+        "peekOfCode": "def generar_coeficientes(n):\n    # Empezamos con la primera fila [1] que es (x+1)^0\n    coeficientes = [1]\n    # Construimos fila por fila\n    for i in range(1, n + 1):\n        nueva_fila = [1]  # Cada fila empieza con 1\n        # Los números del medio son la suma de los dos de arriba\n        for j in range(1, i):\n            nuevo_numero = coeficientes[j - 1] + coeficientes[j]\n            nueva_fila.append(nuevo_numero)",
+        "detail": "Problema2.Numero-entero",
+        "documentation": {}
+    },
+    {
+        "label": "evaluar_polinomio",
+        "kind": 2,
+        "importPath": "Problema2.Numero-entero",
+        "description": "Problema2.Numero-entero",
+        "peekOfCode": "def evaluar_polinomio(coeficientes, x):\n    total = 0\n    n = len(coeficientes) - 1\n    print(f\"\\n Calculando (x+1)^{n} para x = {x}:\")\n    print(\"=\" * 40)\n    for i, coef in enumerate(coeficientes):\n        # Calcular término: coeficiente * x^i\n        termino = coef * (x ** i)\n        print(f\"Término {i}: {coef} × {x}^{i} = {coef} × {x**i} = {termino}\")\n        total += termino",
+        "detail": "Problema2.Numero-entero",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "Problema2.Numero-entero",
+        "description": "Problema2.Numero-entero",
+        "peekOfCode": "def main():\n# Pedir el valor de n al usuario\n    n = int(input(\"Ingresa el valor de n: \"))\n    x = float(input(\"Ingresa el valor de x: \"))\n    # n = 3\n    # x = 5\n    inicio = time.time()\n    coeficientes = generar_coeficientes(n)\n    tiempo = time.time() - inicio\n    # Mostrar resultados",
+        "detail": "Problema2.Numero-entero",
+        "documentation": {}
+    },
+    {
+        "label": "es_notacion_cientifica",
+        "kind": 2,
+        "importPath": "Problema3.Reconociemiento-patrones",
+        "description": "Problema3.Reconociemiento-patrones",
+        "peekOfCode": "def es_notacion_cientifica(texto):\n    \"\"\"\n    Notación científica: número × 10^potencia\n    Ejemplos: 1.23e-10, -4.5E+15, 3e8\n    \"\"\"\n    patron = r'^[+-]?(\\d+\\.?\\d*|\\.\\d+)[eE][+-]?\\d+$'\n    return bool(re.match(patron, texto))\ndef es_direccion_ip(texto):\n    \"\"\"\n    Dirección IP: 4 números de 0-255 separados por puntos",
+        "detail": "Problema3.Reconociemiento-patrones",
+        "documentation": {}
+    },
+    {
+        "label": "es_direccion_ip",
+        "kind": 2,
+        "importPath": "Problema3.Reconociemiento-patrones",
+        "description": "Problema3.Reconociemiento-patrones",
+        "peekOfCode": "def es_direccion_ip(texto):\n    \"\"\"\n    Dirección IP: 4 números de 0-255 separados por puntos\n    Ejemplos: 192.168.1.1, 8.8.8.8\n    \"\"\"\n    partes = texto.split('.')\n    # Debe tener 4 partes\n    if len(partes) != 4:\n        return False\n    # Cada parte debe ser número entre 0-255",
+        "detail": "Problema3.Reconociemiento-patrones",
+        "documentation": {}
+    },
+    {
+        "label": "es_correo_valido",
+        "kind": 2,
+        "importPath": "Problema3.Reconociemiento-patrones",
+        "description": "Problema3.Reconociemiento-patrones",
+        "peekOfCode": "def es_correo_valido(texto):\n    \"\"\"\n    Correo electrónico: usuario@dominio.extensión\n    Ejemplos: usuario@ejemplo.com, nombre.apellido@empresa.co.uk\n    \"\"\"\n    patron = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'\n    return bool(re.match(patron, texto))\n# PROGRAMA PRINCIPAL\nprint(\"\\n=== PROBLEMA 3: RECONOCIMIENTO DE PATRONES ===\")\nejemplos = [",
+        "detail": "Problema3.Reconociemiento-patrones",
+        "documentation": {}
+    },
+    {
+        "label": "ejemplos",
+        "kind": 5,
+        "importPath": "Problema3.Reconociemiento-patrones",
+        "description": "Problema3.Reconociemiento-patrones",
+        "peekOfCode": "ejemplos = [\n    # Notación científica\n    \"1.23e-10\", \"3E8\", \"notacion_invalida\",\n    # Direcciones IP\n    \"192.168.1.1\", \"300.400.500.600\", \"google.com\",\n    # Correos electrónicos\n    \"usuario@ejemplo.com\", \"correo_invalido\", \"nombre@empresa.co.uk\"\n]\nfor ejemplo in ejemplos:\n    print(f\"\\n'{ejemplo}':\")",
+        "detail": "Problema3.Reconociemiento-patrones",
+        "documentation": {}
+    }
+]
